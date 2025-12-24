@@ -1,0 +1,59 @@
+INSERT INTO account (username, password, type) VALUES
+('admin1', 'admin123', 'ADMIN'),
+('heba_user', 'pass123', 'CUSTOMER'),
+('omar_user', 'pass456', 'CUSTOMER');
+
+INSERT INTO publisher (name, address, phone) VALUES
+('Pearson', 'London, UK', '111-222-333'),
+('OReilly', 'California, USA', '444-555-666'),
+('Oxford Press', 'Oxford, UK', '777-888-999');
+
+INSERT INTO author (name) VALUES
+('Isaac Newton'),
+('Stephen Hawking'),
+('Yuval Noah Harari'),
+('Plato'),
+('Ibn Khaldun');
+
+INSERT INTO book 
+(isbn, title, selling_price, category, stock_level, threshold, publisher_id, publication_year)
+VALUES
+('ISBN001', 'A Brief History of Time', 150.00, 'Science', 20, 5, 2, 1988),
+('ISBN002', 'Sapiens', 200.00, 'History', 10, 3, 3, 2011),
+('ISBN003', 'The Republic', 120.00, 'Art', 8, 4, 1, -380),
+('ISBN004', 'Muqaddimah', 180.00, 'Religion', 6, 2, 3, 1377);
+
+INSERT INTO wrote_book (author_id, book_isbn) VALUES
+(2, 'ISBN001'),
+(3, 'ISBN002'),
+(4, 'ISBN003'),
+(5, 'ISBN004');
+
+INSERT INTO customer (account_id, city) VALUES
+(2, 'Cairo'),
+(3, 'Alexandria');
+
+INSERT INTO admin (account_id) VALUES
+(1);
+
+INSERT INTO shopping_cart (customer_id) VALUES
+(1),
+(2);
+
+INSERT INTO cart_item (cart_id, book_isbn, quantity, unit_price) VALUES
+(1, 'ISBN001', 2, 150.00),
+(1, 'ISBN002', 1, 200.00),
+(2, 'ISBN003', 1, 120.00);
+
+INSERT INTO orders (customer_id, order_status, total_price) VALUES
+(1, 'CREATED', 500.00),
+(2, 'CREATED', 120.00);
+
+INSERT INTO order_item (order_id, book_isbn, unit_price, quantity) VALUES
+(1, 'ISBN001', 150.00, 2),
+(1, 'ISBN002', 200.00, 1),
+(2, 'ISBN003', 120.00, 1);
+
+INSERT INTO payment (order_id, spent_amount, credit_num, expiry_date) VALUES
+(1, 500.00, '1111222233334444', '2027-06-01'),
+(2, 120.00, '5555666677778888', '2026-12-01');
